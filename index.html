@@ -1,0 +1,1546 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DID Wallet | Decentralized Digital Identity – NVO987</title>
+
+<meta name="description" content="DID Wallet by NVO987 – A decentralized digital identity and verifiable credential wallet based on W3C DID, DID:web, JWT and Ed25519 cryptographic verification.">
+
+<meta name="keywords" content="DID Wallet, Decentralized Identity, W3C DID, DID:web, Verifiable Credentials, Ed25519, JWT, Digital Identity, Research Identity, NVO987">
+
+<meta name="author" content="Nicholas Van-Orton – NVO987">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+
+<link rel="canonical" href="https://start-up.cv/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://start-up.cv/">
+<meta property="og:title" content="DID Wallet | Decentralized Digital Identity">
+<meta property="og:description" content="A modern decentralized identity wallet combining W3C DID, Verifiable Credentials and Ed25519 cryptographic verification.">
+<meta property="og:site_name" content="NVO987 DID Wallet">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DID Wallet | NVO987">
+<meta name="twitter:description" content="Decentralized Digital Identity. Verifiable Credentials. Cryptographic Trust.">
+<meta name="twitter:creator" content="@NVO987">
+
+<style>
+
+:root {
+    --orange: #ed7d24;
+    --orange-dark: #c85e12;
+    --black: #171717;
+    --gray: #666666;
+    --light: #f7f7f7;
+    --white: #ffffff;
+    --border: #e9e9e9;
+    --max-width: 1180px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--white);
+    color: var(--black);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(92%, var(--max-width));
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    width: 100%;
+    background: rgba(255,255,255,.96);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(15px);
+}
+
+.navbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: color .3s;
+}
+
+.nav-links a:hover {
+    color: var(--orange);
+}
+
+.nav-contact {
+    border: 1px solid var(--orange);
+    padding: 10px 19px;
+    border-radius: 4px;
+}
+
+.nav-contact:hover {
+    background: var(--orange);
+    color: white !important;
+}
+
+/* HERO BANNER */
+
+.hero {
+    position: relative;
+    min-height: 610px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 40%, rgba(237,125,36,.12), transparent 35%),
+        linear-gradient(120deg, #ffffff 40%, #fafafa 100%);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    right: -100px;
+    top: 60px;
+    border: 1px solid rgba(237,125,36,.2);
+    border-radius: 50%;
+    animation: rotate 30s linear infinite;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    right: -25px;
+    top: 135px;
+    border: 1px dashed rgba(237,125,36,.35);
+    border-radius: 50%;
+    animation: rotate 20s linear infinite reverse;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    padding: 100px 0;
+    animation: fadeUp 1s ease both;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--orange-dark);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    font-size: clamp(43px, 7vw, 78px);
+    line-height: 1.08;
+    letter-spacing: -4px;
+    font-weight: 900;
+    margin-bottom: 27px;
+}
+
+.hero h1 span {
+    color: var(--orange);
+}
+
+.hero p {
+    max-width: 650px;
+    color: var(--gray);
+    font-size: 18px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 25px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 1px solid var(--orange);
+    border-radius: 3px;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: var(--orange);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--orange-dark);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    color: var(--black);
+}
+
+.btn-outline:hover {
+    background: var(--black);
+    color: white;
+}
+
+/* TRUST STRIP */
+
+.trust-strip {
+    background: var(--black);
+    color: white;
+    padding: 24px 0;
+}
+
+.trust-grid {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.trust-item {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.trust-item span {
+    color: var(--orange);
+    margin-right: 7px;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 100px 0;
+}
+
+.section-label {
+    color: var(--orange-dark);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.section-title {
+    font-size: clamp(30px, 4vw, 45px);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+}
+
+.section-description {
+    max-width: 720px;
+    color: var(--gray);
+    font-size: 16px;
+    margin-bottom: 45px;
+}
+
+/* ABOUT */
+
+.about {
+    background: var(--white);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.about-text p {
+    color: var(--gray);
+    margin-bottom: 18px;
+}
+
+.identity-box {
+    padding: 35px;
+    background: var(--black);
+    color: white;
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.identity-box::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(237,125,36,.3);
+    border-radius: 50%;
+    right: -70px;
+    top: -70px;
+}
+
+.identity-box h3 {
+    color: var(--orange);
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+.did-value {
+    font-family: monospace;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    color: #ffffff;
+}
+
+.identity-box .small {
+    color: #aaaaaa;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* FEATURES */
+
+.features {
+    background: var(--light);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    background: white;
+    padding: 34px 28px;
+    border: 1px solid var(--border);
+    border-bottom: 3px solid transparent;
+    transition: .35s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    border-bottom-color: var(--orange);
+    box-shadow: 0 15px 35px rgba(0,0,0,.06);
+}
+
+.feature-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff3e9;
+    color: var(--orange-dark);
+    font-size: 23px;
+    font-weight: 900;
+    border-radius: 5px;
+    margin-bottom: 23px;
+}
+
+.feature-card h3 {
+    font-size: 19px;
+    margin-bottom: 13px;
+}
+
+.feature-card p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+/* TECHNOLOGY */
+
+.technology {
+    background: white;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.tech-item {
+    border: 1px solid var(--border);
+    padding: 25px 20px;
+    transition: .3s;
+}
+
+.tech-item:hover {
+    border-color: var(--orange);
+    background: #fffaf5;
+}
+
+.tech-item strong {
+    display: block;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.tech-item span {
+    font-size: 12px;
+    color: var(--gray);
+}
+
+/* SECURITY */
+
+.security {
+    background: var(--black);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.security .section-description {
+    color: #bbbbbb;
+}
+
+.security-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.security-item {
+    border: 1px solid #393939;
+    padding: 30px;
+    background: rgba(255,255,255,.025);
+}
+
+.security-item h3 {
+    color: var(--orange);
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.security-item p {
+    font-size: 14px;
+    color: #bdbdbd;
+}
+
+/* ARCHITECTURE */
+
+.architecture {
+    background: var(--light);
+}
+
+.architecture-flow {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.flow-card {
+    background: white;
+    padding: 30px;
+    border: 1px solid var(--border);
+}
+
+.flow-number {
+    font-size: 36px;
+    color: var(--orange);
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.flow-card h3 {
+    margin-bottom: 10px;
+}
+
+.flow-card p {
+    font-size: 14px;
+    color: var(--gray);
+}
+
+/* CTA */
+
+.cta {
+    text-align: center;
+    background: white;
+}
+
+.cta-inner {
+    background: #fff5ec;
+    border: 1px solid #f3d9c2;
+    padding: 65px 30px;
+    border-radius: 5px;
+}
+
+.cta-inner p {
+    max-width: 650px;
+    margin: 0 auto 28px;
+    color: var(--gray);
+}
+
+/* FOOTER */
+
+footer {
+    background: #141414;
+    color: white;
+}
+
+.footer-main {
+    padding: 75px 0 55px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 45px;
+}
+
+.footer-brand {
+    font-size: 25px;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.footer-brand span {
+    color: var(--orange);
+}
+
+.footer-about {
+    color: #999;
+    font-size: 13px;
+    max-width: 300px;
+}
+
+.footer-column h3 {
+    color: var(--orange);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 23px;
+    text-transform: uppercase;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column li {
+    margin-bottom: 12px;
+}
+
+.footer-column a {
+    font-size: 13px;
+    color: #bbbbbb;
+    transition: .3s;
+    overflow-wrap: anywhere;
+}
+
+.footer-column a:hover {
+    color: var(--orange);
+}
+
+.footer-bottom {
+    border-top: 1px solid #303030;
+    padding: 25px 0;
+}
+
+.footer-bottom-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.copyright {
+    color: #888;
+    font-size: 12px;
+}
+
+.footer-tagline {
+    color: #999;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .feature-grid,
+    .security-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .architecture-flow {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        min-height: 70px;
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+        letter-spacing: .3px;
+    }
+
+    .nav-contact {
+        padding: 7px 9px;
+    }
+
+    .hero {
+        min-height: 540px;
+    }
+
+    .hero-content {
+        padding: 75px 0;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    section {
+        padding: 70px 0;
+    }
+
+    .feature-grid,
+    .security-grid,
+    .tech-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .trust-grid {
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .footer-grid {
+        gap: 35px;
+    }
+
+    .footer-main {
+        padding: 55px 0 40px;
+    }
+
+    .footer-bottom-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cta-inner {
+        padding: 45px 20px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="container navbar">
+
+        <a href="https://start-up.cv/" class="logo">
+            NVO<span>987</span>
+        </a>
+
+        <nav aria-label="Main navigation">
+            <ul class="nav-links">
+
+                <li>
+                    <a href="https://start-up.cv/">HOME</a>
+                </li>
+
+                <li>
+                    <a href="https://nvo987.fr/contact.html"
+                       class="nav-contact">CONTACT</a>
+                </li>
+
+                <li>
+                    <a href="https://nvo987.fr/mentions-legales.html">
+                        LEGAL INFORMATION
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- HERO BANNER -->
+
+<main>
+
+<section class="hero">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                NVO987 · DIGITAL IDENTITY TECHNOLOGY
+            </div>
+
+            <h1>
+                Your Identity.<br>
+                Your <span>Digital Trust.</span>
+            </h1>
+
+            <p>
+                Introducing DID Wallet – a decentralized digital
+                identity and verifiable credential platform built
+                around W3C standards, DID:web identification and
+                Ed25519 cryptographic signature verification.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#about" class="btn btn-primary">
+                    Discover DID Wallet
+                </a>
+
+                <a href="https://identity.nvo987.us/.well-known/did.json"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-outline">
+                    Explore DID Document
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TRUST STRIP -->
+
+<div class="trust-strip">
+
+    <div class="container trust-grid">
+
+        <div class="trust-item">
+            <span>●</span> W3C DID
+        </div>
+
+        <div class="trust-item">
+            <span>●</span> DID:web
+        </div>
+
+        <div class="trust-item">
+            <span>●</span> VERIFIABLE CREDENTIALS
+        </div>
+
+        <div class="trust-item">
+            <span>●</span> ED25519
+        </div>
+
+        <div class="trust-item">
+            <span>●</span> SHA-256
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <div class="container about-grid">
+
+        <div class="about-text reveal">
+
+            <div class="section-label">
+                About the platform
+            </div>
+
+            <h2 class="section-title">
+                A New Approach to Digital Identity
+            </h2>
+
+            <p>
+                DID Wallet is a decentralized digital identity
+                application designed to display and inspect
+                verifiable identity credentials in a structured
+                environment.
+            </p>
+
+            <p>
+                Built around W3C Decentralized Identifiers and
+                Verifiable Credentials concepts, the application
+                connects a domain-based digital identity with
+                cryptographically signed credential information.
+            </p>
+
+            <p>
+                Its architecture combines DID resolution,
+                JWT processing, public-key discovery and
+                Ed25519 signature verification.
+            </p>
+
+        </div>
+
+        <div class="identity-box reveal">
+
+            <h3>DECENTRALIZED IDENTITY</h3>
+
+            <div class="did-value">
+                did:web:identity.nvo987.us
+            </div>
+
+            <p class="small">
+                W3C Decentralized Identifier
+            </p>
+
+            <br>
+
+            <h3>IDENTITY DOCUMENT</h3>
+
+            <div class="did-value">
+                identity.nvo987.us/.well-known/did.json
+            </div>
+
+            <p class="small">
+                Public DID Document Endpoint
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="features" id="features">
+
+    <div class="container">
+
+        <div class="section-label">
+            Platform capabilities
+        </div>
+
+        <h2 class="section-title">
+            Technology Behind DID Wallet
+        </h2>
+
+        <p class="section-description">
+            A collection of digital identity and credential
+            processing capabilities integrated into one
+            application.
+        </p>
+
+        <div class="feature-grid">
+
+            <article class="feature-card reveal">
+
+                <div class="feature-icon">01</div>
+
+                <h3>Decentralized Identity</h3>
+
+                <p>
+                    DID:web identification and automatic
+                    resolution of the associated DID Document.
+                </p>
+
+            </article>
+
+            <article class="feature-card reveal">
+
+                <div class="feature-icon">02</div>
+
+                <h3>Verifiable Credentials</h3>
+
+                <p>
+                    Processing of structured credential data
+                    containing identity and research-related
+                    information.
+                </p>
+
+            </article>
+
+            <article class="feature-card reveal">
+
+                <div class="feature-icon">03</div>
+
+                <h3>Digital Signature</h3>
+
+                <p>
+                    Ed25519 cryptographic verification of
+                    JWT signatures using the public key
+                    referenced by the DID Document.
+                </p>
+
+            </article>
+
+            <article class="feature-card reveal">
+
+                <div class="feature-icon">04</div>
+
+                <h3>Research Identity</h3>
+
+                <p>
+                    Integration of research identity
+                    references, including ORCID and ISNI.
+                </p>
+
+            </article>
+
+            <article class="feature-card reveal">
+
+                <div class="feature-icon">05</div>
+
+                <h3>Document Integrity</h3>
+
+                <p>
+                    SHA-256 hashing of the retrieved DID
+                    Document for content integrity comparison.
+                </p>
+
+            </article>
+
+            <article class="feature-card reveal">
+
+                <div class="feature-icon">06</div>
+
+                <h3>Local Caching</h3>
+
+                <p>
+                    Local storage of previously retrieved DID
+                    information for limited offline access.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TECHNOLOGY -->
+
+<section class="technology" id="technology">
+
+    <div class="container">
+
+        <div class="section-label">
+            Technical foundation
+        </div>
+
+        <h2 class="section-title">
+            Built on Open Technologies
+        </h2>
+
+        <p class="section-description">
+            The application combines established web
+            technologies and decentralized identity standards.
+        </p>
+
+        <div class="tech-grid">
+
+            <div class="tech-item reveal">
+                <strong>W3C DID</strong>
+                <span>Decentralized Identifiers</span>
+            </div>
+
+            <div class="tech-item reveal">
+                <strong>W3C VC</strong>
+                <span>Verifiable Credentials</span>
+            </div>
+
+            <div class="tech-item reveal">
+                <strong>DID:web</strong>
+                <span>Web-based DID Method</span>
+            </div>
+
+            <div class="tech-item reveal">
+                <strong>JWT</strong>
+                <span>JSON Web Token</span>
+            </div>
+
+            <div class="tech-item reveal">
+                <strong>Ed25519</strong>
+                <span>Digital Signature Algorithm</span>
+            </div>
+
+            <div class="tech-item reveal">
+                <strong>SHA-256</strong>
+                <span>Cryptographic Hash Function</span>
+            </div>
+
+            <div class="tech-item reveal">
+                <strong>Web Crypto API</strong>
+                <span>Browser Cryptographic Operations</span>
+            </div>
+
+            <div class="tech-item reveal">
+                <strong>JSON</strong>
+                <span>Structured Identity Data</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SECURITY -->
+
+<section class="security" id="security">
+
+    <div class="container">
+
+        <div class="section-label">
+            Cryptographic verification
+        </div>
+
+        <h2 class="section-title">
+            Identity Verification Architecture
+        </h2>
+
+        <p class="section-description">
+            DID Wallet retrieves identity information and
+            performs cryptographic signature checks against
+            the public key published in the DID Document.
+        </p>
+
+        <div class="security-grid">
+
+            <div class="security-item reveal">
+
+                <h3>DID Resolution</h3>
+
+                <p>
+                    Retrieves the DID Document from the
+                    associated domain and processes its
+                    verification methods.
+                </p>
+
+            </div>
+
+            <div class="security-item reveal">
+
+                <h3>Public Key Discovery</h3>
+
+                <p>
+                    Identifies the verification key using
+                    the JWT key identifier and the DID
+                    Document verification methods.
+                </p>
+
+            </div>
+
+            <div class="security-item reveal">
+
+                <h3>Signature Verification</h3>
+
+                <p>
+                    Uses the Ed25519 algorithm to verify
+                    the cryptographic signature of the
+                    credential JWT.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ARCHITECTURE -->
+
+<section class="architecture">
+
+    <div class="container">
+
+        <div class="section-label">
+            System architecture
+        </div>
+
+        <h2 class="section-title">
+            How the Wallet Works
+        </h2>
+
+        <p class="section-description">
+            Three interconnected processes form the
+            application's core identity verification workflow.
+        </p>
+
+        <div class="architecture-flow">
+
+            <div class="flow-card reveal">
+
+                <div class="flow-number">01</div>
+
+                <h3>Identity Retrieval</h3>
+
+                <p>
+                    The application loads wallet information,
+                    processes the credential JWT and resolves
+                    the associated DID Document.
+                </p>
+
+            </div>
+
+            <div class="flow-card reveal">
+
+                <div class="flow-number">02</div>
+
+                <h3>Credential Inspection</h3>
+
+                <p>
+                    Identity attributes, credential types,
+                    issuer information and validity dates
+                    are extracted and displayed.
+                </p>
+
+            </div>
+
+            <div class="flow-card reveal">
+
+                <div class="flow-number">03</div>
+
+                <h3>Cryptographic Verification</h3>
+
+                <p>
+                    The DID public key is used to verify
+                    the JWT signature through the
+                    Ed25519 cryptographic algorithm.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT CTA -->
+
+<section class="cta" id="contact">
+
+    <div class="container">
+
+        <div class="cta-inner reveal">
+
+            <div class="section-label">
+                NVO987
+            </div>
+
+            <h2 class="section-title">
+                Decentralized Identity for the Digital Era
+            </h2>
+
+            <p>
+                Discover the digital identity ecosystem
+                developed under NVO987 – Culture Visuelle
+                Moderne et Contemporaine.
+            </p>
+
+            <a href="https://nvo987.fr/contact.html"
+               class="btn btn-primary">
+                Contact NVO987
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- PREMIUM FOOTER -->
+
+<footer>
+
+    <div class="container footer-main">
+
+        <div class="footer-grid">
+
+            <!-- BRAND -->
+
+            <div>
+
+                <div class="footer-brand">
+                    NVO<span>987</span>
+                </div>
+
+                <p class="footer-about">
+                    Culture Visuelle Moderne et Contemporaine.
+
+                    <br><br>
+
+                    Exploring digital identity,
+                    decentralized technologies and
+                    contemporary digital environments.
+                </p>
+
+            </div>
+
+
+            <!-- NAVIGATION -->
+
+            <div class="footer-column">
+
+                <h3>Navigation</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="https://start-up.cv/">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#about">
+                            About DID Wallet
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#features">
+                            Features
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#technology">
+                            Technology
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://nvo987.fr/contact.html">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- DIGITAL IDENTITY -->
+
+            <div class="footer-column">
+
+                <h3>Digital Identity</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="did:web:identity.nvo987.us">
+                            DID Identifier
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://identity.nvo987.us/.well-known/did.json"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            DID Document
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://identity.nvo987.us/">
+                            Identity Service
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://orcid.org/0009-0007-4628-1871"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            ORCID
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://isni.org/isni/0000000529640885"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            ISNI
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- CONTACT -->
+
+            <div class="footer-column">
+
+                <h3>Contact & Information</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="mailto:contact@nvo987.fr">
+                            contact@nvo987.fr
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="did:web:identity.nvo987.us">
+                            did:web:identity.nvo987.us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://nvo987.fr/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            www.nvo987.fr
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://nvo987.fr/mentions-legales.html">
+                            Legal Information
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- COPYRIGHT -->
+
+    <div class="footer-bottom">
+
+        <div class="container footer-bottom-inner">
+
+            <div class="copyright">
+                © <span id="year">2026</span>
+                NVO987 – All rights reserved.
+            </div>
+
+            <div class="footer-tagline">
+                CULTURE VISUELLE MODERNE ET CONTEMPORAINE
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- ANIMATIONS -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const elements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(
+            function(entries) {
+
+                entries.forEach(function(entry) {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.12
+            }
+        );
+
+        elements.forEach(function(element) {
+            observer.observe(element);
+        });
+
+    } else {
+
+        elements.forEach(function(element) {
+            element.classList.add("visible");
+        });
+
+    }
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+});
+
+</script>
+
+</body>
+</html>
